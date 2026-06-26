@@ -1,0 +1,357 @@
+<!DOCTYPE HTML>
+<html>
+    <head>
+        <title>Kevser Katırcıoğlu | Snake Game</title>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
+        <link rel="stylesheet" href="assets/css/main.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/lipis/flag-icons@7.0.0/css/flag-icons.min.css"/>
+        <noscript><link rel="stylesheet" href="assets/css/noscript.css" /></noscript>
+        <style>
+            /* 🚨 MAVİ RENKLERİ YEŞİLE ÇEVİREN KESİN OVERRIDE */
+            html body #header .logo:hover,
+            html body #nav ul.links li a:hover,
+            html body #nav ul.links li.active a,
+            html body #nav ul.links li.active a:hover {
+                color: #5af78e !important;
+                border-bottom-color: transparent !important;
+                text-shadow: 0 0 15px rgba(90, 247, 142, 0.6) !important;
+            }
+
+            /* 💻 MASAÜSTÜ İKON HİZALAMA VE BEYAZ IŞILTI */
+            html body #nav, html body #nav ul, html body #nav ul.links, html body #nav ul.icons,
+            html body #nav li, html body #nav ul.links li, html body #nav ul.links li a, html body #nav ul.icons li a {
+                border: none !important; border-bottom: none !important; box-shadow: none !important; background-image: none !important;
+            }
+            html body #nav { z-index: 999999 !important; overflow: visible !important; }
+            html body #nav ul { overflow: visible !important; }
+            html body #wrapper #main > * { border-top: none !important; }
+            
+            @media screen and (min-width: 981px) {
+                html body #nav ul.icons {
+                    display: flex !important; align-items: center !important; justify-content: flex-end !important;
+                    gap: 1.5rem !important; position: absolute !important; right: 2rem !important; top: 0 !important;
+                    height: 100% !important; margin: 0 !important; padding: 0 !important;
+                }
+                html body #nav ul.icons li { display: flex !important; align-items: center !important; margin: 0 !important; padding: 0 !important; height: 100% !important; }
+            }
+
+            html body #nav > ul.icons > li > a { color: #ffffff !important; transition: all 0.3s ease-in-out !important; }
+            html body #nav > ul.icons > li > a:hover { transform: scale(1.1) !important; color: #ffffff !important; text-shadow: 0 0 15px rgba(255, 255, 255, 0.9) !important; }
+
+            /* 🌍 DİL DROPDOWN KODLARI */
+            #langDropdown {
+                display: none; position: absolute !important; background-color: rgba(15, 17, 23, 0.98) !important;
+                width: 150px !important; border: 1px solid #5af78e !important; border-radius: 6px !important;
+                box-shadow: 0 10px 30px rgba(0,0,0,0.9) !important; z-index: 2147483647 !important; padding: 5px 0 !important;
+            }
+            #langDropdown.show-lang { display: block !important; animation: slideDown 0.3s ease forwards; }
+            #langDropdown a {
+                color: #ffffff !important; padding: 12px 15px !important; text-decoration: none !important;
+                display: flex !important; align-items: center !important; font-family: 'Courier New', Courier, monospace;
+                font-size: 0.9rem !important; font-weight: bold; border-bottom: 1px solid rgba(255, 255, 255, 0.05) !important; transition: all 0.2s ease !important;
+            }
+            #langDropdown a:hover { background-color: rgba(90, 247, 142, 0.15) !important; color: #5af78e !important; padding-left: 20px !important; }
+            #langDropdown a span { margin-right: 10px !important; font-size: 1.1rem !important; }
+            @keyframes slideDown { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: translateY(0); } }
+
+            /* ========================================================
+               📱 MOBİL MENÜ STİLLERİ
+               ======================================================== */
+            #navPanel { background-color: rgba(15, 17, 23, 0.98) !important; box-shadow: -10px 0 30px rgba(0,0,0,0.9) !important; padding-top: 3rem !important; }
+            #navPanelInner { margin-top: 0 !important; padding-top: 0 !important; }
+            #navPanel a, #navPanel .link { color: #ffffff !important; border-bottom: 1px solid rgba(255, 255, 255, 0.05) !important; transition: all 0.3s ease !important; }
+            #navPanel a:hover { color: #5af78e !important; padding-left: 10px !important; }
+            #navPanel .close { text-shadow: none !important; }
+            #navPanel .close:before { color: #ffffff !important; }
+            #navPanel ul.icons { display: flex !important; justify-content: flex-start !important; gap: 1rem !important; margin-top: 2rem !important; padding-left: 0 !important; margin-left: 0 !important; }
+            #navPanel ul.icons li { margin: 0 !important; padding: 0 !important; border: none !important; }
+            #navPanel ul.icons li a { border: none !important; border-bottom: none !important; background: none !important; box-shadow: inset 0 0 0 2px #5af78e !important; color: #5af78e !important; border-radius: 50% !important; width: 2.5rem !important; height: 2.5rem !important; display: flex !important; align-items: center !important; justify-content: center !important; transition: all 0.3s ease-in-out !important; }
+            #navPanel ul.icons li a:hover { box-shadow: inset 0 0 0 2px #ffffff !important; color: #ffffff !important; transform: scale(1.1) !important; }
+            #nav .mobile-lang-item, #navPanel .mobile-lang-item { display: none !important; }
+            #navPanel .mobile-lang-item.show-mobile-lang { display: block !important; animation: fadeIn 0.3s ease forwards; }
+            #navPanel .mobile-lang-item:first-of-type { border-top: 1px dashed rgba(90, 247, 142, 0.3) !important; margin-top: 15px !important; padding-top: 10px !important; }
+            #navPanel .mobile-lang-item a { color: #cbd5e1 !important; font-size: 0.85rem !important; }
+
+            /* 🐍 SNAKE OYUN ALANI STİLLERİ */
+            .game-container { display: flex; flex-direction: column; align-items: center; font-family: 'Courier New', Courier, monospace; width: 100%; }
+            
+            .score-board-wrapper {
+                display: flex; justify-content: center; gap: 3rem;
+                font-size: 1.2rem; color: #5af78e; font-weight: bold;
+                background-color: rgba(15, 17, 23, 0.6);
+                border: 1px solid rgba(255, 255, 255, 0.1);
+                border-radius: 8px;
+                padding: 15px 30px;
+                margin-bottom: 2rem;
+                transition: all 0.3s ease-in-out;
+            }
+            .score-board-wrapper:hover {
+                box-shadow: 0 0 25px rgba(90, 247, 142, 0.5);
+                border-color: rgba(90, 247, 142, 0.5);
+                transform: translateY(-3px);
+                background-color: rgba(15, 17, 23, 0.8);
+            }
+
+            canvas { background-color: rgba(15, 17, 23, 0.85); border: 2px solid #5af78e; border-radius: 8px; box-shadow: 0 0 30px rgba(90, 247, 142, 0.2); cursor: crosshair; }
+            
+            #restartBtn { 
+                margin: 2rem auto 0 auto; display: none; padding: 12px 30px; 
+                background: transparent; color: #5af78e; border: 2px solid #5af78e; 
+                font-family: 'Courier New', monospace; font-weight: bold; font-size: 1.1rem;
+                border-radius: 6px; cursor: pointer; transition: all 0.3s ease; text-align: center;
+            }
+            #restartBtn:hover { background: #5af78e; color: #0b0b0f; box-shadow: 0 0 20px rgba(90, 247, 142, 0.7); }
+        </style>
+    </head>
+    <body class="is-preload">
+        <div id="wrapper">
+            <header id="header"> <a href="index.html" class="logo">Driven by Curiosity</a> </header>
+            <nav id="nav">
+                <ul class="links">
+                    <li><a href="index.html">About Me</a></li>
+                    <li><a href="projects.html">Projects</a></li>
+                    <li><a href="contact.html">Contact Me</a></li>
+                    <li class="active"><a href="snake.html">Snake Game</a></li>
+                    
+                    <li class="mobile-lang-item"><a href="#"><span class="fi fi-tr"></span> Türkçe</a></li>
+                    <li class="mobile-lang-item"><a href="#"><span class="fi fi-gb"></span> English</a></li>
+                    <li class="mobile-lang-item"><a href="#"><span class="fi fi-de"></span> Deutsch</a></li>
+                    <li class="mobile-lang-item"><a href="#"><span class="fi fi-cn"></span> 中文</a></li>
+                </ul>
+                <ul class="icons">
+                    <li><a href="https://www.linkedin.com/in/kevser-kat%C4%B1rc%C4%B1o%C4%9Flu-84602a247/" class="icon brands fa-linkedin-in" target="_blank"><span class="label">LinkedIn</span></a></li>
+                    <li><a href="https://github.com/kevserkatircioglu" class="icon brands fa-github" target="_blank"><span class="label">GitHub</span></a></li>
+                    <li><a href="#" class="icon solid fa-globe lang-trigger" title="Change Language"><span class="label">Language</span></a></li>
+                </ul>
+            </nav>
+            <div id="main" style="padding: 3rem 2rem !important; display: flex; justify-content: center; min-height: 80vh;">
+                <div class="game-container">
+                    
+                    <div class="score-board-wrapper">
+                        <span>> SCORE: <span id="score">0</span></span>
+                        <span>> HIGH: <span id="highScore">0</span></span>
+                    </div>
+                    
+                    <canvas id="snakeCanvas" width="500" height="500"></canvas>
+                    
+                    <button id="restartBtn" onclick="resetGame()">[ REBOOT SYSTEM ]</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="langDropdown">
+            <a href="#"><span class="fi fi-tr"></span> Türkçe</a>
+            <a href="#"><span class="fi fi-gb"></span> English</a>
+            <a href="#"><span class="fi fi-de"></span> Deutsch</a>
+            <a href="#"><span class="fi fi-cn"></span> 中文</a>
+        </div>
+
+        <script src="assets/js/jquery.min.js"></script>
+        <script src="assets/js/jquery.scrollex.min.js"></script>
+        <script src="assets/js/jquery.scrolly.min.js"></script>
+        <script src="assets/js/browser.min.js"></script>
+        <script src="assets/js/breakpoints.min.js"></script>
+        <script src="assets/js/util.js"></script>
+        <script src="assets/js/main.js"></script>
+
+        <script>
+            // --- OYUN DEĞİŞKENLERİ ---
+            const canvas = document.getElementById("snakeCanvas");
+            const ctx = canvas.getContext("2d");
+            let box = 25; // Kutu boyutu büyütüldü
+            let score = 0;
+            let highScore = localStorage.getItem("snakeHighScore") || 0;
+            document.getElementById("highScore").innerText = highScore;
+
+            let d = null; 
+            let gameStarted = false;
+            let game;
+            
+            // Yılan başlangıç pozisyonu (Ortalandı)
+            let snake = [];
+            function initSnake() {
+                snake = [ { x: 10 * box, y: 10 * box }, { x: 9 * box, y: 10 * box }, { x: 8 * box, y: 10 * box } ];
+            }
+            initSnake();
+
+            // KAHVE ÇEKİRDEĞİ SPAWN ALGORİTMASI (Yılanın üstüne çıkmaz)
+            let food;
+            function spawnFood() {
+                let newX, newY, overlap;
+                do {
+                    overlap = false;
+                    newX = Math.floor(Math.random() * (canvas.width / box)) * box;
+                    newY = Math.floor(Math.random() * (canvas.height / box)) * box;
+                    // Yılanın tüm vücudunu kontrol et
+                    for(let i=0; i<snake.length; i++) {
+                        if(snake[i].x === newX && snake[i].y === newY) {
+                            overlap = true;
+                            break;
+                        }
+                    }
+                } while(overlap);
+                return { x: newX, y: newY };
+            }
+            food = spawnFood();
+
+            // 🛑 SAYFA KAYMASI VE BAŞLATMA
+            window.addEventListener("keydown", function(e) {
+                if(["Space","ArrowUp","ArrowDown","ArrowLeft","ArrowRight", " "].includes(e.code)) {
+                    e.preventDefault();
+                }
+                if (e.keyCode === 32 && !gameStarted) { startGame(); }
+
+                if(gameStarted) {
+                    if( e.keyCode == 37 && d != "RIGHT") d = "LEFT";
+                    else if(e.keyCode == 38 && d != "DOWN") d = "UP";
+                    else if(e.keyCode == 39 && d != "LEFT") d = "RIGHT";
+                    else if(e.keyCode == 40 && d != "UP") d = "DOWN";
+                }
+            }, false);
+
+            function drawRoundedRect(ctx, x, y, width, height, radius) {
+                ctx.beginPath(); ctx.moveTo(x + radius, y); ctx.lineTo(x + width - radius, y); 
+                ctx.quadraticCurveTo(x + width, y, x + width, y + radius); ctx.lineTo(x + width, y + height - radius); 
+                ctx.quadraticCurveTo(x + width, y + height, x + width - radius, y + height); ctx.lineTo(x + radius, y + height); 
+                ctx.quadraticCurveTo(x, y + height, x, y + height - radius); ctx.lineTo(x, y + radius); 
+                ctx.quadraticCurveTo(x, y, x + radius, y); ctx.closePath(); ctx.fill();
+            }
+
+            // KAHVE ÇEKİRDEĞİ ÇİZİMİ
+            function drawCoffeeBean(x, y) {
+                let centerX = x + box/2;
+                let centerY = y + box/2;
+                
+                // Kahverengi Gövde
+                ctx.fillStyle = "#6F4E37"; 
+                ctx.beginPath();
+                ctx.arc(centerX, centerY, box/2.2, 0, 2 * Math.PI);
+                ctx.fill();
+                
+                // Çekirdek Çatlağı (Ortasındaki çizgi)
+                ctx.strokeStyle = "#3b2818";
+                ctx.lineWidth = 2;
+                ctx.beginPath();
+                ctx.moveTo(x + box/2.5, y + box/5);
+                ctx.quadraticCurveTo(x + box/1.5, y + box/2, x + box/1.8, y + box - box/5);
+                ctx.stroke();
+                ctx.lineWidth = 1;
+            }
+
+            function draw() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                
+                for(let i = 0; i < snake.length; i++) {
+                    if (i == 0) ctx.fillStyle = "#ffffff";
+                    else if (i == snake.length - 1) ctx.fillStyle = "#3e9e5c"; 
+                    else ctx.fillStyle = "#5af78e";
+                    
+                    if (i == snake.length - 1) { 
+                        let s = box * 0.7; let o = (box-s)/2;
+                        drawRoundedRect(ctx, snake[i].x+o, snake[i].y+o, s, s, 5);
+                    } else {
+                        drawRoundedRect(ctx, snake[i].x, snake[i].y, box, box, 5);
+                    }
+
+                    if (i == 0 && d) {
+                        ctx.fillStyle = "black"; let es = 5;
+                        if(d == "UP") { ctx.fillRect(snake[0].x+4, snake[0].y+4, es, es); ctx.fillRect(snake[0].x+16, snake[0].y+4, es, es); }
+                        else if(d == "DOWN") { ctx.fillRect(snake[0].x+4, snake[0].y+16, es, es); ctx.fillRect(snake[0].x+16, snake[0].y+16, es, es); }
+                        else if(d == "LEFT") { ctx.fillRect(snake[0].x+4, snake[0].y+4, es, es); ctx.fillRect(snake[0].x+4, snake[0].y+16, es, es); }
+                        else { ctx.fillRect(snake[0].x+16, snake[0].y+4, es, es); ctx.fillRect(snake[0].x+16, snake[0].y+16, es, es); }
+                    }
+                }
+
+                // Yem (Kahve Çekirdeği)
+                drawCoffeeBean(food.x, food.y);
+
+                let snakeX = snake[0].x; let snakeY = snake[0].y;
+                if(d == "LEFT") snakeX -= box; else if(d == "UP") snakeY -= box; else if(d == "RIGHT") snakeX += box; else if(d == "DOWN") snakeY += box;
+
+                if(snakeX === food.x && snakeY === food.y) {
+                    score++; document.getElementById("score").innerHTML = score;
+                    if(score > highScore) { highScore = score; localStorage.setItem("snakeHighScore", highScore); document.getElementById("highScore").innerText = highScore; }
+                    food = spawnFood(); // Akıllı Yem Oluşturma
+                } else {
+                    snake.pop();
+                }
+
+                let newHead = { x: snakeX, y: snakeY };
+
+                // ÇARPIŞMA VE GAME OVER EKRANI
+                if(snakeX < 0 || snakeX >= canvas.width || snakeY < 0 || snakeY >= canvas.height || (function(h, arr){ 
+                    for(let i=0; i<arr.length; i++) if(h.x==arr[i].x && h.y==arr[i].y) return true; return false; 
+                })(newHead, snake)) {
+                    clearInterval(game); gameStarted = false; d = null;
+                    
+                    // Game Over Efekti
+                    ctx.fillStyle = "rgba(0, 0, 0, 0.75)";
+                    ctx.fillRect(0, 0, canvas.width, canvas.height);
+                    
+                    ctx.fillStyle = "#ff4d4d";
+                    ctx.font = "bold 40px Courier New";
+                    ctx.textAlign = "center";
+                    ctx.fillText("GAME OVER", canvas.width/2, canvas.height/2 - 10);
+                    
+                    ctx.fillStyle = "#ffffff";
+                    ctx.font = "16px Courier New";
+                    ctx.fillText("> System corrupted.", canvas.width/2, canvas.height/2 + 25);
+                    
+                    document.getElementById("restartBtn").style.display = "block"; return;
+                }
+                snake.unshift(newHead);
+            }
+
+            function startGame() { 
+                if(!gameStarted) { 
+                    gameStarted = true; d = "RIGHT"; game = setInterval(draw, 100); 
+                    ctx.clearRect(0,0,canvas.width, canvas.height); 
+                } 
+            }
+
+            function resetGame() {
+                score = 0; document.getElementById("score").innerHTML = score; d = null;
+                initSnake();
+                food = spawnFood();
+                document.getElementById("restartBtn").style.display = "none";
+                ctx.clearRect(0,0,canvas.width, canvas.height);
+                gameStarted = false;
+                
+                ctx.fillStyle = "#5af78e"; ctx.font = "bold 22px Courier New"; ctx.textAlign = "center";
+                ctx.fillText("PRESS SPACE TO START", canvas.width/2, canvas.height/2);
+            }
+
+            // İlk açılış yazısı
+            ctx.fillStyle = "#5af78e"; ctx.font = "bold 22px Courier New"; ctx.textAlign = "center";
+            ctx.fillText("PRESS SPACE TO START", canvas.width/2, canvas.height/2);
+
+            // Menü İkonları
+            window.addEventListener('click', function(event) {
+                const trigger = event.target.closest('.lang-trigger');
+                const desktopDropdown = document.getElementById('langDropdown');
+                if (trigger) {
+                    event.preventDefault(); event.stopPropagation(); 
+                    if (trigger.closest('#navPanel')) {
+                        const mobileLangItems = document.querySelectorAll('#navPanel .mobile-lang-item');
+                        mobileLangItems.forEach(item => item.classList.toggle('show-mobile-lang'));
+                        if (desktopDropdown) desktopDropdown.style.display = 'none';
+                    } else {
+                        if (desktopDropdown.style.display === 'block') desktopDropdown.style.display = 'none';
+                        else {
+                            const rect = trigger.getBoundingClientRect();
+                            desktopDropdown.style.top = (rect.bottom + window.scrollY + 10) + 'px'; 
+                            desktopDropdown.style.left = (rect.left + window.scrollX - 60) + 'px'; 
+                            desktopDropdown.style.display = 'block';
+                        }
+                    }
+                } else if (desktopDropdown && !event.target.closest('#langDropdown')) desktopDropdown.style.display = 'none';
+            }, true);
+            window.addEventListener('scroll', function() {
+                const desktopDropdown = document.getElementById('langDropdown');
+                if (desktopDropdown) desktopDropdown.style.display = 'none';
+            });
+        </script>
+    </body>
+</html>
