@@ -9205,3 +9205,24 @@ html body #nav>ul.icons>li>a:hover::before {
 	border-radius: 4px;
 	box-shadow: 0 0 20px rgba(90, 247, 142, 0.3);
 }
+@media screen and (max-width: 736px) {
+    /* 1. YAZI TAŞMASINI ENGELLE (Sola Yaslı Kalacak!) */
+    #main .post p,
+    #main .post h1,
+    #main .post h2,
+    #main .post h3,
+    #main .post h4,
+    #main .post span {
+        max-width: 100% !important;
+        white-space: normal !important;
+        word-wrap: break-word !important;
+        overflow-wrap: break-word !important;
+        text-align: left !important; /* Çubuğu ve düzeni bozmamak için sola yaslı */
+    }
+
+    /* Sayfanın sağa sola kaymasını tamamen kilitler */
+    body, #wrapper, #main, .post {
+        max-width: 100vw !important;
+        overflow-x: hidden !important;
+    }
+}
